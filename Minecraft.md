@@ -3,10 +3,22 @@
 
 To access minecraft player information, you need to use our Minecraft Endpoint. Make sure you have an API Key before continuing!
 
+
+
+### Get player playtime by UUID • `GET /player/playtime/{player.uuid}`
+
+
+Get player playtime using an uuid. Only supports dashed UUIDs.
+
+`{player.uuid}` • The Minecraft UUID of the target player 
+- Returns `Playtime` Object
+
+|
+
 ### Get player statistics with UUID • `GET /player/uuid/{player.uuid}`
 
 
-Get player statistics using an uuid. Only supports undashed UUIDs.
+Get player statistics using an uuid. Only supports dashed UUIDs.
 
 `{player.uuid}` • The Minecraft UUID of the target player 
 - Returns `UserInfo` Object
@@ -21,6 +33,28 @@ Get player statistics using an uuid. Only supports undashed UUIDs.
 
 - Returns `UserInfo` Object
 
+
+### Example Playtime Object
+```json
+{
+  "54302e60-787f-430e-b62f-c7ec377986c1": {
+    "sessions": 187,
+    "hours": 170,
+    "millis": 612214560,
+    "averageDuration": 3273874.6524064173,
+    "domains": {
+      "play.xincraft.net": 111,
+      "103.193.80.39": 71,
+      "beta.xincraft.net": 5
+    }
+  },
+  "averageOnlineMins": 54,
+  "averageOnlineSecs": 3273,
+  "totalMs": 612214561,
+  "sessions": 0,
+  "lowest": 1648341633853
+}
+```
 
 
 ### Example UserInfo Object
